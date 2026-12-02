@@ -38,6 +38,22 @@
         .topo nav a:hover {
             text-decoration: underline;
         }
+        .topo nav a.botao {
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            background: #1d1d1f;
+            color: #fff;
+        }
+        .topo nav a.botao:hover {
+            background: #424245;
+            text-decoration: none;
+        }
+        .topo nav form {
+            all: unset;
+        }
+        .topo .usuario {
+            font-weight: 600;
+        }
         h1 {
             display: flex;
             align-items: center;
@@ -76,6 +92,16 @@
         <a href="{% url 'listar_livros' %}" class="marca">Biblioteca</a>
         <nav>
             <a href="{% url 'sobre' %}">Sobre</a>
+            {% if user.is_authenticated %}
+                <span class="usuario">Olá, {{ user.get_username }}</span>
+                <form method="post" action="{% url 'users:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Sair</button>
+                </form>
+            {% else %}
+                <a href="{% url 'users:login' %}">Entrar</a>
+                <a class="botao" href="{% url 'users:signup' %}">Cadastre-se</a>
+            {% endif %}
         </nav>
     </header>
 
