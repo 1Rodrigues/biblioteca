@@ -64,10 +64,12 @@
                 <p>ISBN: {{ livro.isbn }}</p>
             {% endif %}
             <p>{% if livro.disponivel %}Disponível{% else %}Indisponível{% endif %}</p>
+            {% if livro.registered_by == user %}
             <div class="acoes">
                 <a href="{% url 'livro_edit' livro.pk %}">Editar</a>
                 <a href="{% url 'livro_delete' livro.pk %}">Excluir</a>
             </div>
+        {% endif %}
         </div>
     </div>
 {% endblock %}

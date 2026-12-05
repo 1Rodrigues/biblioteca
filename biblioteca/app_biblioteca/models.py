@@ -1,5 +1,6 @@
 from django.core.validators import FileExtensionValidator, MaxValueValidator, MinLengthValidator, MinValueValidator, RegexValidator
 from django.db import models
+from django.conf import settings
 
 from .validators import validar_ano_publicacao, validar_tamanho_arquivo
 
@@ -36,6 +37,13 @@ class Book(models.Model):
     disponivel = models.BooleanField(default=True)
     authors = models.ManyToManyField(Author, related_name='books')
     categories = models.ManyToManyField(Category, null = True, blank=True)
+
+    registered_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name="cadastrado por",
+        on_delete=models.CASCADE,
+        related_name="books", null=True, editable=False
+    )
 
     def __str__(self):
         return self.titulo

@@ -41,7 +41,9 @@
                 {%for livro in author.books.all%}
                 <li>
                     {{livro}}
-                    <a href="{% url 'livro_edit' livro.id %}">Editar</a>
+                    {% if livro.registered_by == user %}
+                        <a href="{% url 'livro_edit' livro.id %}">Editar</a>
+                    {% endif %}
                 </li>
                 {%endfor%}
             </ul>

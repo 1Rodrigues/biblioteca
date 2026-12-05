@@ -167,7 +167,9 @@
                     <span class="status">
                         {% if livro.disponivel %}Disponível{% else %}Indisponível{% endif %}
                     </span>
-                    <a href="{% url 'livro_edit' livro.id %}">Editar</a>
+                    {% if livro.registered_by == user %}
+                        <a href="{% url 'livro_edit' livro.id %}">Editar</a>
+                    {% endif %}
                 </div>
 
             </li>
